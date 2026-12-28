@@ -2,20 +2,20 @@
 
 ## VL-000 — 0.1.0 — 2026-12-28
 - Request: create an Android volume-lock app because the user's ringtone keeps going silent.
-- Baseline: verified empty GitHub repository `PhilColbert/Volume-Lock-Android`, default branch `main`; no prior source files or commits.
+- Baseline: verified empty repository; default branch main.
 - Scope: establish project charter, requirements, constraints, and file inventory before implementation.
-- Files created: `README.md`, `SPEC.md`, `CHANGELOG.md`, `MANIFEST.md`.
+- Files created: README.md, SPEC.md, CHANGELOG.md, MANIFEST.md.
 - Preserved functions: none; implementation did not exist.
-- Checks: repository metadata and write permissions inspected; initial commit and subsequent record commits accepted by GitHub.
-- Testing: no application code exists; no build or device tests performed.
-- Issues: exact handset Android build and OEM background behaviour remain unverified; see SPEC.md.
-- Status: planning baseline established; implementation not yet started.
+- Checks: repository metadata and write permissions inspected; documentation commits accepted by GitHub.
+- Testing: no application code existed at this baseline.
 
 ## VL-001 — 0.2.0 — 2026-12-28
 - Request: begin the first native Android implementation for the Blackview FORT 5.
-- Baseline: VL-000 / 0.1.0; documentation-only repository at commit 7e4719cae72f0021c6f044ec4faa0f0ea0c28583.
-- Scope: create a minimal Kotlin Android app with a ringtone target slider, enable/disable control, foreground monitor notification, persisted settings, and an opt-in boot receiver attempt. Only STREAM_RING may be modified.
-- Out of scope: changing Do Not Disturb, changing ringer mode, accessibility-service interception, internet/network features, analytics, and claiming guaranteed protection.
-- Planned files: Gradle wrapper/build configuration, manifest, Kotlin activity/service/receiver, XML resources, unit tests, and CI build workflow.
-- Preserved functions: none; no app implementation existed.
-- Checks planned: static review and CI Gradle assemble/test. Device testing remains pending until installed on the FORT 5.
+- Baseline: VL-000 / 0.1.0; documentation-only repository, commit 7e4719cae72f0021c6f044ec4faa0f0ea0c28583.
+- Scope: native Kotlin app, ringtone target slider, enable/disable control, foreground monitor notification, persisted settings, and a best-effort boot restart. Only STREAM_RING may be modified.
+- Files created: settings.gradle.kts, build.gradle.kts, gradle.properties, app/build.gradle.kts, AndroidManifest.xml, MainActivity.kt, VolumeSettings.kt, VolumeMonitorService.kt, BootReceiver.kt, VolumeTargetTest.kt, .github/workflows/android.yml. Project records updated.
+- Preserved functions: none; no application source existed.
+- Checks: repository tree confirms source/config/test/workflow files are committed; GitHub Actions workflow is active and build run 1 was queued.
+- Testing: static source review only so far. Gradle assemble and unit tests are pending CI execution. No handset installation or device test has been performed.
+- Known limitations: monitor polls every 2 seconds while foreground service remains alive; it cannot guarantee detection before an incoming call if volume is reduced between checks. It does not override Silent, Vibrate, or Do Not Disturb. Android/OEM background restrictions may stop the service or block boot restart.
+- Status: first implementation committed; build and device verification remain outstanding.
