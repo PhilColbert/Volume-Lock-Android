@@ -1,26 +1,30 @@
 # Project Manifest
 
-Manifest version: 0.2.0
-Change ID: VL-001
+Manifest version: 0.2.1
+Change ID: VL-002
 Repository: PhilColbert/Volume-Lock-Android
-Implementation head at manifest update: d22cf431779128fa4f807bda0b92d8832562657d
+Implementation head at manifest update: pending final commit verification
 
 | Path | Purpose | Status | Version | Verification |
 |---|---|---|---|---|
-| README.md | Project overview and build/use notes | Updated | 0.2.0 | GitHub commit confirmed |
-| SPEC.md | Requirements and platform constraints | Updated | 0.2.0 | GitHub commit confirmed |
-| CHANGELOG.md | Change register and version history | Updated | 0.2.0 | GitHub commit confirmed |
-| MANIFEST.md | File inventory | Updated | 0.2.0 | GitHub commit confirmed |
-| settings.gradle.kts | Gradle project setup | Created | 0.2.0 | Repository tree confirmed |
-| build.gradle.kts | Android/Kotlin plugin versions | Created | 0.2.0 | Repository tree confirmed |
-| gradle.properties | Gradle/Android build properties | Created | 0.2.0 | Repository tree confirmed |
-| app/build.gradle.kts | Android app module configuration | Created | 0.2.0 | Repository tree confirmed |
-| app/src/main/AndroidManifest.xml | App permissions, activity, service, boot receiver | Created | 0.2.0 | Repository tree confirmed |
-| app/src/main/java/uk/co/pixelprops/volumelock/MainActivity.kt | Main settings UI | Created | 0.2.0 | Repository tree confirmed |
-| app/src/main/java/uk/co/pixelprops/volumelock/VolumeSettings.kt | Persisted target and enabled state | Created | 0.2.0 | Repository tree confirmed |
-| app/src/main/java/uk/co/pixelprops/volumelock/VolumeMonitorService.kt | Foreground ringtone volume monitor | Created | 0.2.0 | Repository tree confirmed |
-| app/src/main/java/uk/co/pixelprops/volumelock/BootReceiver.kt | Best-effort restart after boot | Created | 0.2.0 | Repository tree confirmed |
-| app/src/test/java/uk/co/pixelprops/volumelock/VolumeTargetTest.kt | Target percentage unit tests | Created | 0.2.0 | Source committed; tests pending CI |
-| .github/workflows/android.yml | CI build and APK artifact workflow | Created | 0.2.0 | Workflow active; first run queued |
+| README.md | Project overview and build/use notes | Updated | 0.2.1 | Commit to be verified |
+| SPEC.md | Requirements and platform constraints | Updated | 0.2.1 | Commit to be verified |
+| CHANGELOG.md | Change register and version history | Updated | 0.2.1 | Commit 319d645 confirmed |
+| MANIFEST.md | File inventory | Updated | 0.2.1 | Commit to be verified |
+| settings.gradle.kts | Gradle project setup | CARRIED FORWARD | 0.2.0 | Unchanged from VL-001 |
+| build.gradle.kts | Android/Kotlin plugin versions | CARRIED FORWARD | 0.2.0 | Unchanged from VL-001 |
+| gradle.properties | Gradle/Android build properties | CARRIED FORWARD | 0.2.0 | Unchanged from VL-001 |
+| app/build.gradle.kts | Android app module configuration | CARRIED FORWARD | 0.2.0 | Unchanged from VL-001 |
+| app/src/main/AndroidManifest.xml | App permissions, activity, service, boot receiver | CARRIED FORWARD | 0.2.0 | Unchanged from VL-001 |
+| app/src/main/java/uk/co/pixelprops/volumelock/MainActivity.kt | Main settings UI | CARRIED FORWARD | 0.2.0 | Unchanged from VL-001 |
+| app/src/main/java/uk/co/pixelprops/volumelock/VolumeSettings.kt | Persisted target and enabled state | CARRIED FORWARD | 0.2.0 | Unchanged from VL-001 |
+| app/src/main/java/uk/co/pixelprops/volumelock/VolumeMonitorService.kt | Foreground ringtone volume monitor | CARRIED FORWARD | 0.2.0 | Unchanged from VL-001 |
+| app/src/main/java/uk/co/pixelprops/volumelock/BootReceiver.kt | Best-effort restart after boot | CARRIED FORWARD | 0.2.0 | Unchanged from VL-001 |
+| app/src/test/java/uk/co/pixelprops/volumelock/VolumeTargetTest.kt | Target percentage unit tests | CARRIED FORWARD | 0.2.0 | Unchanged from VL-001; tests not rerun yet |
+| .github/workflows/android.yml | CI build and APK artifact workflow | Updated | 0.2.1 | Commit to be verified |
+| gradlew | POSIX Gradle wrapper launcher | Created | 0.2.1 | Repository tree to be verified |
+| gradlew.bat | Windows Gradle wrapper launcher | Created | 0.2.1 | Repository tree to be verified |
+| gradle/wrapper/gradle-wrapper.jar | Gradle 8.13 wrapper bootstrap JAR | Created | 0.2.1 | Source: Gradle v8.13.0 tag |
+| gradle/wrapper/gradle-wrapper.properties | Pins Gradle 8.13 and distribution checksum | Created | 0.2.1 | Values reviewed |
 
-No files are marked CARRIED FORWARD: this is the first application implementation. No APK has yet been verified or delivered. No Blackview FORT 5 device test has been performed.
+No application source, tests, or manifest files were modified in VL-002. No device test has been performed.

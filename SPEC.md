@@ -1,8 +1,8 @@
 # Volume Lock — Specification
 
-Version: 0.2.0
-Status: first implementation committed; build/device verification pending
-Change ID: VL-001
+Version: 0.2.1
+Status: Gradle wrapper added; build/device verification pending
+Change ID: VL-002
 
 ## Purpose
 Prevent the ringtone stream from remaining below the user's chosen minimum on the Blackview FORT 5.
@@ -16,6 +16,7 @@ Prevent the ringtone stream from remaining below the user's chosen minimum on th
 - Only modify AudioManager.STREAM_RING.
 - Do not silently change ringer mode or Do Not Disturb.
 - Explain Android and Blackview background limitations honestly.
+- Use the checked-in Gradle Wrapper pinned to Gradle 8.13; build with JDK 17.
 
 ## Implemented in 0.2.0
 - Native activity with 0–100% minimum ringtone slider; default 80%.
@@ -27,6 +28,13 @@ Prevent the ringtone stream from remaining below the user's chosen minimum on th
 - Boot receiver attempts to restart protection if enabled.
 - INTERNET permission is not declared.
 - Two unit tests cover percentage-to-stream-index mapping.
+
+## Build tooling in 0.2.1
+- Official Gradle 8.13 wrapper JAR and launcher scripts added.
+- Wrapper distribution URL pinned to Gradle 8.13 binary distribution.
+- Gradle distribution SHA-256 pinned in wrapper properties.
+- GitHub Actions now builds and tests through the wrapper, not a runner-installed Gradle.
+- Android Gradle Plugin remains 8.13.2; Kotlin plugin remains 2.2.21; JDK target remains 17.
 
 ## Android platform constraints
 - Android does not guarantee an app can observe every third-party volume change in the background.

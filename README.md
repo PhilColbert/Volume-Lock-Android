@@ -4,8 +4,8 @@ A small, offline-first Android app intended to prevent accidental loss of ringto
 
 ## Current status
 
-- Version: 0.2.0 (first implementation)
-- Change ID: VL-001
+- Version: 0.2.1
+- Change ID: VL-002
 - Target: Blackview FORT 5 / Android 16 (exact handset build still to be verified)
 - Language: Kotlin
 - UI: native Android
@@ -29,13 +29,21 @@ A small, offline-first Android app intended to prevent accidental loss of ringto
 
 ## Build
 
-Open the repository in Android Studio with Android SDK 36 installed, or use Gradle 8.13 and JDK 17:
+Use Android Studio with Android SDK 36 installed and JDK 17. The repository includes the Gradle Wrapper pinned to Gradle 8.13, compatible with the Android Gradle Plugin 8.13.2. Android Studio should use the **Gradle Wrapper** distribution; do not use a locally installed Gradle 9.x.
 
-```sh
-gradle :app:assembleDebug :app:testDebugUnitTest
+On Windows:
+
+```bat
+gradlew.bat :app:assembleDebug :app:testDebugUnitTest
 ```
 
-GitHub Actions runs the same build and uploads the debug APK as an artifact when successful.
+On macOS/Linux:
+
+```sh
+./gradlew :app:assembleDebug :app:testDebugUnitTest
+```
+
+The wrapper downloads the pinned Gradle distribution on first use. GitHub Actions uses the same wrapper and uploads the debug APK as an artifact when successful.
 
 ## Blackview setup
 
