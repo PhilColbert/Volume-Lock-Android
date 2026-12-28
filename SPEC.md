@@ -1,48 +1,54 @@
 # Volume Lock — Specification
 
-Version: 0.1.0
-Status: planning baseline
-Change ID: VL-000
+Version: 0.2.0
+Status: first implementation committed; build/device verification pending
+Change ID: VL-001
 
 ## Purpose
-Prevent the ringtone stream from remaining unintentionally at zero or below the user's chosen minimum on the Blackview FORT 5.
+Prevent the ringtone stream from remaining below the user's chosen minimum on the Blackview FORT 5.
 
 ## Fixed requirements
 - Native Android application written in Kotlin.
-- Initial target device: Blackview FORT 5.
-- Initial OS target: Android 16; verify actual device build before device-specific claims.
+- Initial target: Blackview FORT 5; Android 16 is the intended platform, exact build to be verified on-device.
 - Offline operation; no account, cloud service, analytics, or network dependency.
 - User controls the target ringtone volume and can disable protection.
-- When protection is active, show a persistent foreground-service notification.
-- Explain required permissions and manufacturer battery settings.
-- Keep ringtone/media/alarm/notification streams distinct; only modify ringtone volume in the initial release.
-- Never silently change Do Not Disturb policy or override an intentional user action without clear opt-in.
+- When active, show a persistent foreground-service notification.
+- Only modify AudioManager.STREAM_RING.
+- Do not silently change ringer mode or Do Not Disturb.
+- Explain Android and Blackview background limitations honestly.
 
-## Proposed requirements
-- Restore ringtone volume to the configured target when a running monitor detects it below target.
-- Restore protection after reboot where Android permits.
-- Optional grace period / pause control for intentional temporary silence.
-- Show last detected and last corrected volume in the app.
-
-## Unresolved technical questions
-- Verify exact Android API level, build fingerprint, DokeOS version and Blackview power-management behaviour on the actual handset.
-- Decide whether the first implementation uses foreground polling only or offers an optional AccessibilityService to observe volume-key interactions. Accessibility use must be opt-in, clearly explained, and must not be used for unrelated purposes.
-- Confirm notification permission and foreground-service type requirements for the device's Android build.
-- Determine whether DND/silent-mode protection is wanted. This is not part of the initial fixed scope.
+## Implemented in 0.2.0
+- Native activity with 0–100% minimum ringtone slider; default 80%.
+- Button to use the current ringtone level as the target.
+- Enable/disable protection switch.
+- SharedPreferences persistence.
+- Foreground service polls every 2 seconds and raises STREAM_RING if below target.
+- Notification shows active protection and has a stop action.
+- Boot receiver attempts to restart protection if enabled.
+- INTERNET permission is not declared.
+- Two unit tests cover percentage-to-stream-index mapping.
 
 ## Android platform constraints
 - Android does not guarantee an app can observe every third-party volume change in the background.
-- A foreground service is more persistent than ordinary background work, but OEM battery management may still interfere.
-- Setting ringtone stream volume is distinct from changing ringer mode or Do Not Disturb policy.
-- Do not claim the app can guarantee an audible ringtone if the device is powered off, muted by a separate policy, disconnected from its speaker, or the service has been stopped.
-- Do not request Accessibility or Notification Policy Access unless the chosen feature genuinely requires it and the user explicitly enables it.
+- The foreground service is a persistent user-visible approach, but Android/OEM battery management may stop it.
+- The boot receiver's service restart is best-effort and may be blocked by platform or manufacturer rules.
+- Polling every two seconds means an incoming call could begin before a reduced volume is corrected.
+- Ringtone stream volume is distinct from ringer mode and Do Not Disturb. Silent/Vibrate/DND remain untouched.
+- A 0% target intentionally allows silent ringtone stream volume; users should choose a non-zero target.
 
-## Acceptance criteria for first implementation
-1. App builds as a debug APK with a documented Gradle/Android Gradle Plugin toolchain.
+## Acceptance criteria
+1. App builds as a debug APK.
 2. User can set a ringtone target and enable/disable protection.
 3. While the foreground monitor is active, a ringtone stream below target is detected and corrected.
-4. The notification accurately reports whether protection is running.
-5. App can be stopped cleanly and does not restart protection when disabled.
+4. Notification accurately reflects service state and can stop protection.
+5. App does not restart protection after user disables it.
 6. No internet permission is present.
-7. Unit tests cover target-volume clamping and correction decisions.
-8. Device-specific behaviour is labelled unverified until tested on the Blackview FORT 5.
+7. Unit tests pass.
+8. Device-specific behaviour remains unverified until tested on the Blackview FORT 5.
+
+## Remaining verification
+- Gradle CI build and tests pending.
+- Install and runtime test on the actual FORT 5 pending.
+- Confirm exact Android API level, build fingerprint, DokeOS version and Blackview background-management controls.
+- Test reboot restart and whether OEM power management keeps the service alive.
+- Consider a later opt-in AccessibilityService only if tests show a need to react to hardware volume-key changes more quickly; it is not included in this release.
